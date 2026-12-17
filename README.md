@@ -123,7 +123,7 @@ Remove-Item Env:INSIGHT_CAPTURE_DIR
 - **Coverage and cost.** Hosted checks require provider access and suitable evidence. Unsupported sets can be withheld. AI requests may incur charges. Avoid private details in topics, options and explanations. The research cap applies only to hosted lookup.
 - **Verification scope.** Mobile checks used Chrome viewports. Physical devices, other browser engines, production-scale traffic and learning gains were not evaluated.
 
-## Résumé bullets
+## Resume bullets
 
 - Built a Flask and SQLite quiz application with resumable drafts, private question snapshots and transactional grading that handles concurrent submissions.
 - Implemented structured AI coaching and five-question follow-ups from missed concepts, with cached feedback, source checks and offline saved practice.
