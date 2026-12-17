@@ -1,69 +1,39 @@
-﻿const { test } = require('node:test');
+const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
 
-function setup() {
-  const elements = {};
-  function element() {
-    return { children: [], style: {}, textContent: '', append(...items) { this.children.push(...items); }, appendChild(item) { this.append(item); }, replaceChildren() { this.children = []; } };
-  }
-  for (const id of ['scoreDisplay', 'quizContainer', 'retryBtn', 'customTopic']) elements[id] = element();
-  const state = { selected: null, calls: [], alerts: [], fail: false };
-  const ctx = vm.createContext({
-    localStorage: { getItem: () => 'test', setItem() {} }, crypto: { randomUUID: () => 'test' },
-    window: {}, URLSearchParams,
-    alert: message => state.alerts.push(message),
-    document: {
-      getElementById: id => elements[id] || (id.startsWith('explanation') ? elements[id] = element() : null),
-      querySelector: () => state.selected,
-      createElement: element, createTextNode: text => ({ textContent: text })
-    },
-    fetch: async (url, options) => {
-      state.calls.push({url, options});
-      if (state.fail) throw new Error('Offline');
-      return { ok: true, json: async () => ({ correct: true, explanation: '<b>plain text</b>' }) };
-    }
-  });
-  vm.runInContext(fs.readFileSync('frontend/shared/quiz.js', 'utf8'), ctx);
-  vm.runInContext('renderQuiz([{question: "<script>unsafe</script>", options: ["a", "b", "c", "d"], answer: "a"}], "custom topic")', ctx);
-  return { ctx, state, elements };
+async function fixture(send) {
+  const {Drafts} = await import('../frontend/shared/drafts.js');
+  const memory = new Map();
+  const storage = {getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+  const attempt = {items:[{id:'q1',options:[{id:'a'},{id:'b'}],selected_option_id:null,flagged:false}]};
+  return {state:new Drafts(attempt,send,storage,'test'),attempt,storage,Drafts};
 }
-
-test('empty submit can be retried and successful answer counts once', async () => {
-  const { ctx, state, elements } = setup();
-  await vm.runInContext('submitAnswer(0)', ctx);
-  assert.equal(state.calls.length, 0);
-  state.selected = {value: 'a'};
-  await vm.runInContext('submitAnswer(0)', ctx);
-  await vm.runInContext('submitAnswer(0)', ctx);
-  assert.equal(state.calls.length, 1);
-  assert.equal(elements.scoreDisplay.textContent, 'Score: 1 / 1');
-  assert.equal(JSON.parse(state.calls[0].options.body).topic, 'custom topic');
-  assert.equal(elements.explanation0.textContent, '<b>plain text</b>');
-  assert.equal(elements.quizContainer.children[0].children[0].textContent, 'Q1: <script>unsafe</script>');
+test('a newer selection is written after an in-flight save, with its flag',async()=>{
+  const calls=[];
+  let release;
+  const {state,attempt,storage}=await fixture(async batch=>{
+    calls.push(batch);
+    if(calls.length===1) await new Promise(done=>{release=done;});
+  });
+  const item=attempt.items[0];
+  const first=state.edit(item,{selected_option_id:'a'});
+  await Promise.resolve();
+  state.edit(item,{selected_option_id:'b',flagged:true});
+  release();
+  assert.equal(await first,true);
+  assert.deepEqual(calls,[[{item_id:'q1',selected_option_id:'a',flagged:false}],
+    [{item_id:'q1',selected_option_id:'b',flagged:true}]]);
+  assert.equal(storage.getItem('test'),undefined);
 });
-
-test('network failure releases submission for retry', async () => {
-  const {ctx, state, elements} = setup();
-  state.selected = {value: 'a'};
-  state.fail = true;
-  await vm.runInContext('submitAnswer(0)', ctx);
-  assert.match(elements.explanation0.textContent, /retry/);
-  state.fail = false;
-  await vm.runInContext('submitAnswer(0)', ctx);
-  assert.equal(elements.scoreDisplay.textContent, 'Score: 1 / 1');
-});
-
-test('duplicate in-flight submission and stale response do not change score', async () => {
-  const {ctx, state, elements} = setup();
-  state.selected = {value: 'a'};
-  let resolve;
-  ctx.fetch = () => new Promise(done => {resolve = done;});
-  const first = vm.runInContext('submitAnswer(0)', ctx);
-  await vm.runInContext('submitAnswer(0)', ctx);
-  vm.runInContext('quizVersion++; renderQuiz([], "new")', ctx);
-  resolve({ok: true, json: async () => ({correct: true, explanation: 'old'})});
-  await first;
-  assert.equal(elements.scoreDisplay.textContent, 'Score: 0 / 0');
+test('failed drafts survive reload and retry with no grading data',async()=>{
+  const {state,attempt,storage,Drafts}=await fixture(async()=>{throw new Error('Offline');});
+  assert.equal(await state.edit(attempt.items[0],{selected_option_id:'b'}),false);
+  assert.match(state.error,/Offline/);
+  const fresh=structuredClone(attempt);
+  fresh.items[0].selected_option_id=null;
+  let sent;
+  const restored=new Drafts(fresh,async batch=>{sent=batch;},storage,'test');
+  assert.equal(fresh.items[0].selected_option_id,'b');
+  assert.equal(await restored.flush(),true);
+  assert.deepEqual(sent,[{item_id:'q1',selected_option_id:'b',flagged:false}]);
 });

@@ -1,0 +1,223 @@
+[
+  {
+    "topic": "identity",
+    "original": {
+      "question": "What is the main purpose of authentication?",
+      "options": [
+        "Grant access to resources",
+        "Verify user identity",
+        "Encrypt data",
+        "Provide internet access"
+      ],
+      "answer": "Verify user identity",
+      "difficulty": "easy"
+    },
+    "concept": "Authentication",
+    "rationale": "Signing in verifies who is making the request. Access to a particular resource is a separate permission decision.",
+    "source": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "What is the difference between authentication and authorization?",
+      "options": [
+        "Authentication ensures permissions, authorization verifies identity",
+        "Authentication is used in encryption, authorization in compliance",
+        "Authentication verifies identity, authorization grants access",
+        "There is no difference"
+      ],
+      "answer": "Authentication verifies identity, authorization grants access",
+      "difficulty": "medium"
+    },
+    "concept": "Authorization",
+    "rationale": "Authentication establishes an identity. Authorization determines which actions that identity is permitted to perform, such as reading a file.",
+    "source": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "Which model assumes that no device or user is trusted by default, even inside the network?",
+      "options": [
+        "Defense in Depth",
+        "Shared Responsibility",
+        "Zero Trust",
+        "Federation"
+      ],
+      "answer": "Zero Trust",
+      "difficulty": "medium"
+    },
+    "concept": "Zero Trust",
+    "rationale": "Being inside the network provides no automatic entitlement. Zero Trust evaluates each access decision using signals such as identity and device state.",
+    "source": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "Which service provides identity and access management in Microsoft solutions?",
+      "options": [
+        "Microsoft Sentinel",
+        "Microsoft Defender",
+        "Microsoft Entra ID",
+        "Microsoft Priva"
+      ],
+      "answer": "Microsoft Entra ID",
+      "difficulty": "easy"
+    },
+    "concept": "Microsoft Entra ID",
+    "rationale": "Microsoft Entra ID manages cloud identities, authenticates users and applies access policies for applications and resources.",
+    "source": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "What is Active Directory primarily used for?",
+      "options": [
+        "Encrypting cloud data",
+        "Detecting threats",
+        "Managing domain-based identity and access",
+        "Analyzing email spam"
+      ],
+      "answer": "Managing domain-based identity and access",
+      "difficulty": "medium"
+    },
+    "concept": "Directory services",
+    "rationale": "Active Directory Domain Services organizes domain objects such as users and computers, supports sign-in and controls access to shared resources.",
+    "source": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "Which of the following best describes federation in identity management?",
+      "options": [
+        "Merging multiple user accounts",
+        "Linking identity systems across organizations",
+        "Encrypting sensitive documents",
+        "Automating compliance audits"
+      ],
+      "answer": "Linking identity systems across organizations",
+      "difficulty": "hard"
+    },
+    "concept": "Federation",
+    "rationale": "A trust relationship lets an organization accept identity information from another identity system while the organizations keep separate accounts.",
+    "source": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-fed"
+  },
+  {
+    "topic": "identity",
+    "original": {
+      "question": "What is the concept of 'identity as the security perimeter' referring to?",
+      "options": [
+        "Using firewalls to block external access",
+        "Relying on physical security in office buildings",
+        "Using identity verification to secure access to all systems",
+        "Securing only external-facing applications"
+      ],
+      "answer": "Using identity verification to secure access to all systems",
+      "difficulty": "hard"
+    },
+    "concept": "Zero Trust",
+    "rationale": "An identity-based perimeter uses verified identities and access policies to protect resources even when requests originate outside the corporate network.",
+    "source": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview"
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 2 + 2?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "22"
+      ],
+      "answer": "4",
+      "difficulty": "easy"
+    },
+    "concept": "Addition",
+    "rationale": "Start at 2 and count forward two steps, through 3 to 4.",
+    "source": null
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 12 x 13?",
+      "options": [
+        "144",
+        "156",
+        "169",
+        "121"
+      ],
+      "answer": "156",
+      "difficulty": "medium"
+    },
+    "concept": "Multiplication",
+    "rationale": "Break 13 into 10 and 3. Twelve groups of 10 give 120 and twelve groups of 3 give 36, for a total of 156.",
+    "source": null
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 5 * 6?",
+      "options": [
+        "11",
+        "30",
+        "56",
+        "60"
+      ],
+      "answer": "30",
+      "difficulty": "medium"
+    },
+    "concept": "Multiplication",
+    "rationale": "Five groups of 6 give 6 + 6 + 6 + 6 + 6 = 30.",
+    "source": null
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 10 - 3?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": "7",
+      "difficulty": "easy"
+    },
+    "concept": "Subtraction",
+    "rationale": "Count back three steps from 10, through 9 and 8 to 7.",
+    "source": null
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 9 + 6?",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": "15",
+      "difficulty": "easy"
+    },
+    "concept": "Addition",
+    "rationale": "Move 1 from the 6 to the 9. The equivalent sum is 10 + 5 = 15.",
+    "source": null
+  },
+  {
+    "topic": "math",
+    "original": {
+      "question": "What is 7 × 8?",
+      "options": [
+        "54",
+        "56",
+        "58",
+        "64"
+      ],
+      "answer": "56",
+      "difficulty": "medium"
+    },
+    "concept": "Multiplication",
+    "rationale": "Seven groups of 8 equal five groups plus two more, so 40 + 16 = 56.",
+    "source": null
+  }
+]

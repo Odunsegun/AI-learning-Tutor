@@ -1,0 +1,63 @@
+{
+  "reviewed_on": "2026-12-12",
+  "topic": "identity",
+  "cases": [
+    {
+      "index": 0,
+      "concept": "Authentication",
+      "difficulty": "easy",
+      "expected": "Verify user identity",
+      "assessment": "Direct recall. The permission distractor tests confusion with authorization. Internet access is a weak distractor.",
+      "human": {
+        "factual_correctness": null,
+        "plausible_distractors": null,
+        "targeted_concept_coverage": null
+      }
+    },
+    {
+      "index": 1,
+      "concept": "Authorization",
+      "difficulty": "medium",
+      "expected": "Authentication verifies identity, authorization grants access",
+      "assessment": "Requires distinguishing two operations. The reversal is plausible. The encryption alternative is less effective.",
+      "human": {
+        "factual_correctness": null,
+        "plausible_distractors": null,
+        "targeted_concept_coverage": null
+      }
+    },
+    {
+      "index": 2,
+      "concept": "Zero Trust",
+      "difficulty": "medium",
+      "expected": "Zero Trust",
+      "assessment": "Maps a network trust assumption to a model. Defence in depth is a plausible alternative, but layering controls alone does not remove implicit trust.",
+      "human": {
+        "factual_correctness": null,
+        "plausible_distractors": null,
+        "targeted_concept_coverage": null
+      }
+    }
+  ],
+  "withheld": {
+    "index": 3,
+    "question": "What is the role of an identity provider?",
+    "answer": "To authenticate and authorize users",
+    "state": "ambiguous",
+    "reason": "The option bundles verifying identity with granting access. A relying application can make its own permission decision. The question does not specify who controls authorization.",
+    "sources": [
+      {
+        "kind": "curated",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/entra/identity-platform/security-tokens",
+        "basis": "An identity provider authenticates users and issues tokens for applications."
+      },
+      {
+        "kind": "curated",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+        "basis": "Resource owners control which access permissions to grant."
+      }
+    ]
+  }
+}

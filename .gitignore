@@ -6,3 +6,6 @@ __pycache__/
 *.py[cod]
 .idea/
 backend/user_data.json
+backend/tutor.sqlite3*
+backend/legacy-backups/
+tests/node_modules/
